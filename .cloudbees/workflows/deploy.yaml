@@ -21,7 +21,7 @@ jobs:
       - name: Checkout
         uses: cloudbees-io/checkout@v1
         with:
-          repository: TARGET_ORG/PROJECT_NAME-web
+          repository: cloudbees-days/demo-p4-web
       - uses: cloudbees-days/setup-kubeconfig
         name: Set kubeconfig
         with:
@@ -31,19 +31,19 @@ jobs:
         uses: cloudbees-io/helm-install@v1
         with:
           chart-location: ${{ cloudbees.workspace }}/chart
-          release-name: PROJECT_NAME-web
+          release-name: demo-p4-web
           namespace: ${{ vars.namespace }}
           values: |
             image:
-              repository: ${{ vars.DOCKER_USER }}/PROJECT_NAME-web
+              repository: ${{ vars.DOCKER_USER }}/demo-p4-web
               tag: ${{ inputs.artifactVersion }}
-            hostname: PROJECT_NAME-web.${{ inputs.environment }}.preview.cb-demos.io
+            hostname: demo-p4-web.${{ inputs.environment }}.preview.cb-demos.io
             config:
               fmKey: ${{ vars.FM_TOKEN }}
-              apiUrl: https://PROJECT_NAME-api.${{ inputs.environment }}.preview.cb-demos.io/api
-              authUrl: https://PROJECT_NAME-auth.${{ inputs.environment }}.preview.cb-demos.io
-              useVPC: REPLACE_ME_USE_VPC
-              fmInstance: REPLACE_ME_FM_INSTANCE
+              apiUrl: https://demo-p4-api.${{ inputs.environment }}.preview.cb-demos.io/api
+              authUrl: https://demo-p4-auth.${{ inputs.environment }}.preview.cb-demos.io
+              useVPC: true
+              fmInstance: demo1.cloudbees.io
       - name: Register deployed artifact
         uses: cloudbees-io/register-deployed-artifact@v2
         with:
@@ -54,7 +54,7 @@ jobs:
         with:
           content: |-
             ## Deployed environment
-            [Dev frontend](https://PROJECT_NAME-web.${{ inputs.environment }}.preview.cb-demos.io/)
+            [Dev frontend](https://demo-p4-web.${{ inputs.environment }}.preview.cb-demos.io/)
 
-            Running PROJECT_NAME-web:${{ inputs.artifactVersion }}
+            Running demo-p4-web:${{ inputs.artifactVersion }}
           format: MARKDOWN
